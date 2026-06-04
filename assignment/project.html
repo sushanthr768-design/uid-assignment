@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coca-Cola Grid</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #F9F8F6;
+        }
+        .logo-container {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            padding-top: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 50px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.05);
+        }
+        .logo-container-link {
+            display: block;
+        }
+        .logo-image {
+            width: 250px; 
+            height: auto;
+            border: 0;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px; 
+            width: 80%; 
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 60px;
+        }
+        .grid-item {
+            text-align: center;
+            height: 100%;
+        }
+        .grid-item-link {
+            display: block;
+            height: 100%;
+        }
+        .grid-item-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .grid-item-image:hover {
+            transform: scale(1.02);
+        }
+        .brands-wrapper {
+            background-color: #ededed;
+            padding-top: 50px;
+            padding-bottom: 50px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .brands-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+        .brands-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .brand-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 220px;
+            transition: transform 0.3s ease;
+        }
+        .brand-card:hover {
+            transform: scale(1.05);
+        }
+        .brand-card-link {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .brand-image {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+        .experiences-wrapper {
+            background-color: #ededed;
+            padding-top: 50px;
+            padding-bottom: 50px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .experiences-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+        .experiences-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .experiences-text-side {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        .experiences-heading {
+            font-size: 32px;
+            line-height: 1.25;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #000000;
+        }
+        .explore-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #000000;
+            background-color: #ededed;
+            border: 2px solid #000000;
+            border-radius: 50px;
+            padding-top: 12px;
+            padding-bottom: 12px;
+            padding-left: 45px;
+            padding-right: 45px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .explore-btn:hover {
+            background-color: #ffffff;
+            transform: scale(1.03);
+        }
+        .experiences-image-side {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+        }
+        .experiences-image {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+        }
+        .sustainability-wrapper {
+            background-color: #f3f3f3;
+            padding-top: 50px;
+            padding-bottom: 50px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .sustainability-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+        .sustainability-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            justify-content: center;
+            gap: 30px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .sustainability-card {
+            background-color: #ffffff;
+            flex: 1;
+            min-width: 300px;
+            max-width: 560px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        .sustainability-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            display: block;
+        }
+        .sustainability-card-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .sustainability-card-heading {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #000000;
+            line-height: 1.3;
+        }
+        .sustainability-card-description {
+            font-size: 16px;
+            color: #555555;
+            line-height: 1.6;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        .limca-wrapper {
+            background-color: #ededed;
+            padding-top: 50px;
+            padding-bottom: 50px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .limca-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: -0.5px;
+        }
+        .limca-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 50px;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .limca-image-side {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+        }
+        .limca-image {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.15);
+        }
+        .limca-text-side {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.08);
+        }
+        .limca-heading {
+            font-size: 32px;
+            line-height: 1.25;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+        .limca-description {
+            font-size: 16px;
+            color: #555555;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+        .disclaimer-wrapper {
+            background-color: #eaeaea;
+            padding-top: 40px;
+            padding-bottom: 40px;
+            border-top: 1px solid #d3d3d3;
+        }
+        .disclaimer-container {
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .disclaimer-paragraph {
+            font-size: 13px;
+            color: #444444;
+            line-height: 1.8;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        .company-footer {
+            background-color: #000000;
+            padding-top: 35px;
+            padding-bottom: 35px;
+            padding-left: 10%;
+            padding-right: 10%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .company-logo-side {
+            display: flex;
+            align-items: center;
+        }
+        .company-logo-img {
+            width: 240px;
+            height: auto;
+            filter: invert(1);
+        }
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                width: 90%;
+            }
+            .brands-container {
+                grid-template-columns: 1fr;
+                width: 90%;
+            }
+            .experiences-container {
+                flex-direction: column-reverse;
+                text-align: center;
+                width: 90%;
+            }
+            .experiences-heading {
+                font-size: 24px;
+            }
+            .sustainability-container {
+                width: 90%;
+            }
+            .sustainability-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            .limca-container {
+                flex-direction: column;
+                width: 90%;
+            }
+            .limca-text-side {
+                padding: 20px;
+            }
+            .limca-heading {
+                font-size: 24px;
+            }
+            .disclaimer-container {
+                width: 90%;
+            }
+            .company-footer {
+                flex-direction: column;
+                gap: 20px;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <a href="https://www.coca-cola.com/in/en" class="logo-container-link">
+            <img src="https://www.coca-cola.com/content/dam/onexp/global/icons/Coke-company-logo-black.svg" alt="Coca-Cola Logo" class="logo-image">
+        </a>
+    </div>
+
+    <div class="grid-container">
+        <div class="grid-item">
+            <a href="https://gemini.google.com/share/3e264d7e28ad" class="grid-item-link">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/coke-half-time-surprise-travel-promo-creative-1280pix-x-604pix-r1-01.jpg/width1960.jpg" alt="Promo 1" class="grid-item-image">
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="" class="grid-item-link">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/half-time-coke-time_digital_1440x810px.jpg/width1960.jpg" alt="Promo 2" class="grid-item-image">
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="" class="grid-item-link">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/banners/sprite-website.png/width1960.png" alt="Sprite" class="grid-item-image">
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="https://www.coca-cola.com/in/en/brands/schweppes" class="grid-item-link">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/Schweppes%20CCI%20Website%20Banner_2560%20X%201208%20Pix_Updated.jpg/width1960.jpg" alt="Schweppes" class="grid-item-image">
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="https://www.coca-cola.com/in/en/brands/fanta" class="grid-item-link">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/banners/fanta-desktop.jpg/width1960.jpg" alt="Fanta" class="grid-item-image">
+            </a>
+        </div>
+        <div class="grid-item">
+            <a href="https://www.coca-cola.com/in/en/brands/thums-up" class="grid-item-link">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/banners/x-force-website.png/width1960.png" alt="Thums Up" class="grid-item-image">
+            </a>
+        </div>
+    </div>
+
+    <div class="brands-wrapper">
+        <h2 class="brands-title">Explore Our Brands</h2>
+        <div class="brands-container">
+            <div class="brand-card">
+                <a href="https://www.coca-cola.com/in/en/brands/coca-cola" class="brand-card-link">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/brands/coca-cola/Coca-Cola-Logo.svg" alt="Coca-Cola Logo" class="brand-image">
+                </a>
+            </div>
+            <div class="brand-card">
+                <a href="https://www.coca-cola.com/in/en/brands/sprite" class="brand-card-link">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/brands/sprite/new-654x1080/new-svg-logo/Sprite%20Logo.svg" alt="Sprite Logo" class="brand-image">
+                </a>
+            </div>
+            <div class="brand-card">
+                <a href="https://www.coca-cola.com/in/en/brands/thums-up" class="brand-card-link">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/in/en/brands/charged-by-thums-up/tup-new-cmyk-logo.png/width1960.png" alt="Thums Up Logo" class="brand-image">
+                </a>
+            </div>
+            <div class="brand-card">
+                <a href="https://www.coca-cola.com/in/en/brands/limca" class="brand-card-link">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/logos1/logo-svg/Limca.svg" alt="Limca Logo" class="brand-image">
+                </a>
+            </div>
+            <div class="brand-card">
+                <a href="https://www.coca-cola.com/in/en/brands/fanta" class="brand-card-link">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/in/en/brands/fanta/360x360_logo-2.jpg/width1960.jpg" alt="Fanta Logo" class="brand-image">
+                </a>
+            </div>
+            <div class="brand-card">
+                <a href="https://www.coca-cola.com/in/en/brands/maaza" class="brand-card-link">
+                    <img src="https://www.coca-cola.com/content/dam/onexp/in/en/logos/maaza%20desktop-01.svg" alt="Maaza Logo" class="brand-image">
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="experiences-wrapper">
+        <h2 class="experiences-title">Experiences</h2>
+        <div class="experiences-container">
+            <div class="experiences-text-side">
+                <h3 class="experiences-heading">Coke Studio Bharat: Drink. Scan. Unlock Exclusive Music.</h3>
+                <a href="https://cokestudio.coke2home.com/bharat" class="explore-btn">Explore Now</a>
+            </div>
+            <div class="experiences-image-side">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/homepage/Coke%20Studi%20Bharat_Banner_R2_Desktop_640px%20X%20552px_.jpg/width1960.jpg" alt="Coke Studio Bharat banner" class="experiences-image">
+            </div>
+        </div>
+    </div>
+
+    <div class="sustainability-wrapper">
+        <h2 class="sustainability-title">Sustainability news</h2>
+        <div class="sustainability-container">
+            <div class="sustainability-card">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/homepage/homepage--resizing-img/sustainability%20news%20world%20without%20waste_desktop.jpg/width1960.jpg" alt="World Without Waste" class="sustainability-image">
+                <div class="sustainability-card-content">
+                    <h3 class="sustainability-card-heading">On a mission to a world without waste</h3>
+                    <p class="sustainability-card-description">We aim to collect back packaging for recycling equivalent to what we put out in the market by 2030.</p>
+                </div>
+            </div>
+            <div class="sustainability-card">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/homepage/homepage--resizing-img/sustainability%20news%20sustainable%20agriculture_desktop.jpg/width1960.jpg" alt="Sustainable Agriculture" class="sustainability-image">
+                <div class="sustainability-card-content">
+                    <h3 class="sustainability-card-heading">Promoting Sustainable Agriculture</h3>
+                    <p class="sustainability-card-description">Our efforts are focussed on improving the overall fruit availability, increasing farming efficiency as well as building food processing capacity in the country, thereby helping farmers increase their income.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="limca-wrapper">
+        <h2 class="limca-title">Limca Book of Records</h2>
+        <div class="limca-container">
+            <div class="limca-image-side">
+                <img src="https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/homepage/homepage--resizing-img/640x552.jpg/width1960.jpg" alt="Limca Book of Records" class="limca-image">
+            </div>
+            <div class="limca-text-side">
+                <h3 class="limca-heading">Presenting the "Super 30" glorious years of Limca&reg; Book of Records!</h3>
+                <p class="limca-description">This year's Limca Book of Records is a combined edition of two challenging years and celebrates stellar victories and accomplishments in human endeavor, education, adventure, business, cinema, the natural world, literature, and the arts.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="disclaimer-wrapper">
+        <div class="disclaimer-container">
+            <p class="disclaimer-paragraph">COCA-COLA: CARBONATED WATER. COCA-COLA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">COCA-COLA ZERO SUGAR: CARBONATED WATER. CONTAINS NON-CALORIC SWEETENER. THIS CARBONATED WATER CONTAINS AN ADMIXTURE OF SUCRALOSE AND ACESULFAME POTASSIUM. NOT RECOMMENDED FOR CHILDREN, PREGNANT AND LACTATING MOTHERS. TRADEMARK OWNER: THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">DIET COKE: CARBONATED WATER. CONTAINS AN ADMIXTURE OF ASPARTAME AND ACESULFAME POTASSIUM. NOT RECOMMENDED FOR PHENYLKETONURICS; FOR CHILDREN; PREGNANT AND LACTATING MOTHERS. COKE IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">SPRITE: CARBONATED WATER. SPRITE IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">THUMS UP: CARBONATED WATER. THUMS UP IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">LIMCA: CARBONATED WATER. ADDED LIME AND LEMON FLAVORS. 'LIME AND LEMONI' IS A CREATIVE EXPRESSION USED FOR LIMCA. LIMCA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">LIMCA SPORTZ: READY TO SERVE FRUIT BEVERAGE. *CONTAINS CARBOHYDRATE (INCLUDES 2.2% GLUCOSE) AND WITH ELECTROLYTES (SODIUM, POTASSIUM, CHLORIDE) WHICH HELP IN FASTER REHYDRATION THROUGH QUICK REPLACEMENT OF FLUID AND SALTS LOST IN SWEAT. LIMCA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">FANTA: CARBONATED WATER. FANTA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">FANTA APPLE DELITE: CARBONATED FRUIT BEVERAGE. CONTAINS 10.5% APPLE JUICE. CONTAINS NO FRUIT PIECES. "BITE" REFERS TO CRISPY, CRUNCHY TASTE OF APPLE. FANTA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. VEGETARIAN PRODUCT.</p>
+            <p class="disclaimer-paragraph">MAAZA ORIGINAL: READY TO SERVE FRUIT DRINK. MAAZA MANGO CONTAINS BLEND OF MANGO PULP INCLUDING ALPHONSO. MAAZA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY</p>
+            <p class="disclaimer-paragraph">MAAZA AAM PANNA: READY TO SERVE FRUIT DRINK. MAAZA AAM PANNA IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY</p>
+            <p class="disclaimer-paragraph">SCHWEPPES BITTER LEMON, SCHWEPPES MINT MOJITO: CARBONATED WATER. SCHWEPPES IS A REGISTERED TRADEMARK OF EUROPEAN REFRESHMENTS UNLIMITED COMPANY. DRINK RESPONSIBLY.</p>
+            <p class="disclaimer-paragraph">CHARGED BY THUMS UP: CAFFEINATED BEVERAGE. *CHARGED BY THUMS UP HAS 2.8 TIMES CAFFEINE COMPARED TO REGULAR 250ml THUMS UP. CONTAINS ADDED BERRY FLAVOURS. HIGH CAFFEINE: 62.5mg/250ml. NOT RECOMMENDED FOR CHILDREN, PREGNANT OR LACTATING WOMEN, PERSONS SENSITIVE TO CAFFEINE. CONSUME NOT MORE THAN 500ml PER DAY. THUMS UP IS A REGISTERED TRADEMARK OF THE COCA-COLA COMPANY. * MRP INCLUSIVE OF ALL TAXES. VEGETARIAN PRODUCT.</p>
+        </div>
+    </div>
+
+    <div class="company-footer">
+        <div class="company-logo-side">
+            <img class="company-logo-img" src="https://www.coca-cola.com/content/dam/onexp/global/icons/Coke-company-logo-black.svg" alt="The Coca-Cola Company">
+        </div>
+    </div>
+
+</body>
+</html>
